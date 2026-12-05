@@ -19,6 +19,21 @@ internal const val KTLINT_BASELINE_REPORTER_CONFIGURATION_NAME = "ktlintBaseline
 internal const val KTLINT_BASELINE_REPORTER_CONFIGURATION_DESCRIPTION =
     "Provides KtLint baseline reporter required to generate baseline file"
 
+/**
+ * When [KtlintExtension.enforceSupportedKotlinVersion] is enabled, forces any `org.jetbrains.kotlin` dependency
+ * resolved by this configuration to the Kotlin compiler version the configured KtLint release was built against.
+ *
+ * This runs regardless of what else in the project (e.g. a BOM applied by a dependency management plugin)
+ * tries to raise that version for this configuration specifically.
+ */
+private fun Configuration.applySupportedKotlinVersionOverride(extension: KtlintExtension) {
+    resolutionStrategy.eachDependency {
+        if (it.requested.group == "org.jetbrains.kotlin" && extension.enforceSupportedKotlinVersion.get()) {
+            supportedKotlinCompilerVersionForOrNull(extension.version.get())?.let(it::useVersion)
+        }
+    }
+}
+
 internal fun determineKtlintArtifact(ktlintVersion: SemVer): String {
     val artifact = if (ktlintVersion.major > 0) "ktlint-cli" else "ktlint"
     return artifact
@@ -43,6 +58,7 @@ internal fun createKtlintConfiguration(target: Project, extension: KtlintExtensi
 
         c.isCanBeResolved = true
         c.isCanBeConsumed = false
+        c.applySupportedKotlinVersionOverride(extension)
         target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
 
         c.dependencies.addAllLater(
@@ -64,6 +80,7 @@ internal fun createKtlintRulesetConfiguration(
 
     c.isCanBeResolved = true
     c.isCanBeConsumed = false
+    c.applySupportedKotlinVersionOverride(extension)
     target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
     c.shouldResolveConsistentlyWith(ktLintConfiguration)
     c.dependencies.addLater(
@@ -108,6 +125,7 @@ internal fun createKtLintReporterConfiguration(
 
         c.isCanBeResolved = true
         c.isCanBeConsumed = false
+        c.applySupportedKotlinVersionOverride(extension)
         target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
         c.shouldResolveConsistentlyWith(ktLintConfiguration)
 
@@ -140,12 +158,14 @@ internal fun createKtLintReporterConfiguration(
 @Suppress("UnstableApiUsage")
 internal fun createKtLintBaselineReporterConfiguration(
     target: Project,
-    ktLintConfiguration: Configuration
+    ktLintConfiguration: Configuration,
+    extension: KtlintExtension
 ): Configuration = target.configurations.create(KTLINT_BASELINE_REPORTER_CONFIGURATION_NAME) { c ->
     c.description = KTLINT_BASELINE_REPORTER_CONFIGURATION_DESCRIPTION
 
     c.isCanBeResolved = true
     c.isCanBeConsumed = false
+    c.applySupportedKotlinVersionOverride(extension)
 
     c.shouldResolveConsistentlyWith(ktLintConfiguration)
 }
