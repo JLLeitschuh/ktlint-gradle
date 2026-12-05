@@ -16,7 +16,6 @@ import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 import java.io.Serializable
 
-@Suppress("UnstableApiUsage")
 abstract class KtLintWorkAction : WorkAction<KtLintWorkAction.KtLintWorkParameters> {
 
     private val logger = Logging.getLogger("ktlint-worker")
@@ -29,6 +28,10 @@ abstract class KtLintWorkAction : WorkAction<KtLintWorkAction.KtLintWorkParamete
             val ktlintInvokerFactory = selectInvocation(parameters.ktLintVersion.get())
         ) {
             is KtLintInvocation100.Factory -> {
+                ktlintInvokerFactory.initialize(parameters.additionalEditorconfig.get())
+            }
+
+            is KtLintInvocation2.Factory -> {
                 ktlintInvokerFactory.initialize(parameters.additionalEditorconfig.get())
             }
 

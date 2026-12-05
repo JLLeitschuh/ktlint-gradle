@@ -1,6 +1,7 @@
 package org.jlleitschuh.gradle.ktlint
 
 import org.assertj.core.api.Assertions.assertThat
+import org.jlleitschuh.gradle.ktlint.testdsl.SupportedKtlintVersionsProvider
 import org.junit.jupiter.api.Test
 
 internal class KtlintKotlinCompilerVersionTest {
@@ -17,6 +18,6 @@ internal class KtlintKotlinCompilerVersionTest {
 
     @Test
     fun `every actively tested KtLint version has a known compiler version`() {
-        assertThat(KTLINT_KOTLIN_COMPILER_VERSIONS.keys).containsAll(SUPPORTED_KTLINT_VERSIONS)
+        assertThat(KTLINT_KOTLIN_COMPILER_VERSIONS.keys).containsAll(SupportedKtlintVersionsProvider().supportedKtlintVersions)
     }
 }

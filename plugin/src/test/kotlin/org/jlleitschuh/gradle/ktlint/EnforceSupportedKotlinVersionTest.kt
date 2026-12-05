@@ -6,15 +6,17 @@ import org.jlleitschuh.gradle.ktlint.testdsl.CommonTest
 import org.jlleitschuh.gradle.ktlint.testdsl.GradleTestVersions
 import org.jlleitschuh.gradle.ktlint.testdsl.build
 import org.jlleitschuh.gradle.ktlint.testdsl.project
+import org.junit.jupiter.api.DisplayName
 
 @GradleTestVersions
 class EnforceSupportedKotlinVersionTest : AbstractPluginTest() {
 
-    // a kotlin version that exists and is higher than the highest supported version of ktlint (2.2.21) to simulate a BOM forcing a newer version
+    // a kotlin version that exists and is higher than the one ktlint 1.8.0 was built against (2.2.21) to simulate a BOM forcing a newer version
     private val simulatedBomForcedKotlinVersion = "2.4.20"
 
+    @DisplayName("Should force the known Kotlin compiler version when enforceSupportedKotlinVersion is enabled")
     @CommonTest
-    fun `should force the known Kotlin compiler version when enforceSupportedKotlinVersion is enabled`(
+    fun forcesKnownKotlinVersionWhenEnabled(
         gradleVersion: GradleVersion
     ) {
         project(gradleVersion) {
@@ -41,8 +43,9 @@ class EnforceSupportedKotlinVersionTest : AbstractPluginTest() {
         }
     }
 
+    @DisplayName("Should not override a forced version when enforceSupportedKotlinVersion is disabled")
     @CommonTest
-    fun `should not override a forced version when enforceSupportedKotlinVersion is disabled`(
+    fun doesNotOverrideForcedVersionWhenDisabled(
         gradleVersion: GradleVersion
     ) {
         project(gradleVersion) {
