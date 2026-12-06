@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Update README installation versions during releases [#1153](https://github.com/JLLeitschuh/ktlint-gradle/pull/1153)
 - Kotlin 2.4.0 support [#1059](https://github.com/JLLeitschuh/ktlint-gradle/pull/1059) (No changes needed, just updated tests)
 - Clean up workaround for Gradle 6 [#1068](https://github.com/JLLeitschuh/ktlint-gradle/pull/1068)
 - update final release version of kotlin 2.4.0 in this project [#1119](https://github.com/JLLeitschuh/ktlint-gradle/pull/1119)
