@@ -32,9 +32,10 @@ jobs:
       - name: Update README
         run: |
           new_version=$(echo "${{ github.event.inputs.new_version }}")
-          stripped_version=$($new_version | sed -e 's/\.//g')
+          stripped_version=$(echo "$new_version" | sed -e 's/\.//g')
           formatted_date=$(date "+%Y%m%d")
           sed -i 's|\(Latest plugin version: \[\).*\(\](/CHANGELOG.md#\).*---.*)|\1'"$new_version"'\2'"$stripped_version"'---'"$formatted_date"')|' README.md
+          sed -i "s|<current_version>|$new_version|g" README.md
 
       - name: Upload Changed Files as Artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

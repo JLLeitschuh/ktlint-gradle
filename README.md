@@ -80,7 +80,7 @@ Build script snippet for new plugin mechanism introduced in Gradle 2.1:
 
 ```groovy
 plugins {
-  id "org.jlleitschuh.gradle.ktlint" version "<current_version>"
+  id "org.jlleitschuh.gradle.ktlint" version "14.2.0"
 }
 
 repositories {
@@ -94,7 +94,7 @@ repositories {
 
 ```kotlin
 plugins {
-  id("org.jlleitschuh.gradle.ktlint") version "<current_version>"
+  id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
 repositories {
@@ -110,7 +110,7 @@ To configure the plugin using a version catalog, first, add the following entrie
 
 ```toml
 [versions]
-ktlint = "<current_version>"
+ktlint = "14.2.0"
 
 [plugins]
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
@@ -161,7 +161,7 @@ buildscript {
     }
   }
   dependencies {
-    classpath "org.jlleitschuh.gradle:ktlint-gradle:<current_version>"
+    classpath "org.jlleitschuh.gradle:ktlint-gradle:14.2.0"
   }
 }
 
@@ -182,7 +182,7 @@ buildscript {
     maven("https://plugins.gradle.org/m2/")
   }
   dependencies {
-    classpath("org.jlleitschuh.gradle:ktlint-gradle:<current_version>")
+    classpath("org.jlleitschuh.gradle:ktlint-gradle:14.2.0")
   }
 }
 
