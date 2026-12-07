@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [15.0.0] - 2026-12-07
+
 - Kotlin 2.4.0 support [#1059](https://github.com/JLLeitschuh/ktlint-gradle/pull/1059) (No changes needed, just updated tests)
 - Clean up workaround for Gradle 6 [#1068](https://github.com/JLLeitschuh/ktlint-gradle/pull/1068)
 - update final release version of kotlin 2.4.0 in this project [#1119](https://github.com/JLLeitschuh/ktlint-gradle/pull/1119)
@@ -813,7 +815,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Renamed task with name `ktlint` to `ktlintCheck` (#3)
 - Renamed tasks with names `ktlint[source set name]` to `ktlint[source set name]Check` (#3)
 
-[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.2.0...HEAD
+[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.0...HEAD
+[15.0.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.2.0...v15.0.0
 [14.2.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.1.0...v14.2.0
 [14.1.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.0.1...v14.1.0
 [14.0.1]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.0.0...v14.0.1
