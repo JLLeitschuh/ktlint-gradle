@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - remove Gradle kotlin-dsl usage, per Gradle recommended practices for binary plugins [#1135](https://github.com/JLLeitschuh/ktlint-gradle/pull/1135)
 - Ktlint 2.x support: Remove Gradle kotlin-dsl usage, per Gradle recommended practices. Plugin now requires kotlin 1.9.25+ and Gradle 8.5+ [#1114](https://github.com/JLLeitschuh/ktlint-gradle/pull/1114)
 - Plugin now requires gradle daemon java version 17+
+- target final release of ktlint 2.0.0 in Ktlint 2.x support [#1154](https://github.com/JLLeitschuh/ktlint-gradle/pull/1154)
 
 ## [14.2.0] - 2026-03-12
 
