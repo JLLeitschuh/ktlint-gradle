@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Fix Guava variant selection when running ktlint in projects without the Java plugin. [#1155](https://github.com/JLLeitschuh/ktlint-gradle/pull/1155)
+
 ## [15.0.0] - 2026-12-07
 
 - Kotlin 2.4.0 support [#1059](https://github.com/JLLeitschuh/ktlint-gradle/pull/1059) (No changes needed, just updated tests)

@@ -12,6 +12,7 @@ import org.jlleitschuh.gradle.ktlint.testdsl.build
 import org.jlleitschuh.gradle.ktlint.testdsl.buildAndFail
 import org.jlleitschuh.gradle.ktlint.testdsl.project
 import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
@@ -21,6 +22,33 @@ import kotlin.streams.asStream
 
 @GradleTestVersions
 class KtLintSupportedVersionsTest : AbstractPluginTest() {
+
+    @Test
+    fun `KtLint 2 checks scripts without the Java plugin`() {
+        project(GradleVersion.version(TestVersions.maxSupportedGradleVersion)) {
+            //language=Groovy
+            buildGradle.writeText(
+                """
+                |plugins {
+                |    id 'org.jetbrains.kotlin.jvm' apply false
+                |    id 'org.jlleitschuh.gradle.ktlint'
+                |}
+                |
+                |repositories {
+                |    mavenCentral()
+                |}
+                |
+                |ktlint.version = '2.0.0'
+                |
+                """.trimMargin()
+            )
+            withCleanKotlinScript()
+
+            build(CHECK_PARENT_TASK_NAME, "--configuration-cache") {
+                assertThat(task(":$kotlinScriptCheckTaskName")?.outcome).isEqualTo(TaskOutcome.SUCCESS)
+            }
+        }
+    }
 
     @DisplayName("Should lint correct sources without errors")
     @ParameterizedTest(name = "{0} with KtLint {1}: {displayName}")
