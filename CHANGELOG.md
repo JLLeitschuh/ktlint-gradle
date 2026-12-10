@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [15.0.1] - 2026-12-10
+
 - Fix Guava variant selection when running ktlint in projects without the Java plugin. [#1155](https://github.com/JLLeitschuh/ktlint-gradle/pull/1155)
 
 ## [15.0.0] - 2026-12-07
@@ -817,7 +819,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Renamed task with name `ktlint` to `ktlintCheck` (#3)
 - Renamed tasks with names `ktlint[source set name]` to `ktlint[source set name]Check` (#3)
 
-[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.0...HEAD
+[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.1...HEAD
+[15.0.1]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.0...v15.0.1
 [15.0.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.2.0...v15.0.0
 [14.2.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.1.0...v14.2.0
 [14.1.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.0.1...v14.1.0
