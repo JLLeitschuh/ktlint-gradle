@@ -1,5 +1,6 @@
 package org.jlleitschuh.gradle.ktlint.worker
 
+import io.github.oshai.kotlinlogging.KotlinLoggingConfiguration
 import org.apache.commons.io.input.MessageDigestCalculatingInputStream
 import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection

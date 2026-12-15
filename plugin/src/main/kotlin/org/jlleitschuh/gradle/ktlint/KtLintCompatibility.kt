@@ -1,5 +1,6 @@
 package org.jlleitschuh.gradle.ktlint
 
+import io.github.oshai.kotlinlogging.KotlinLoggingConfiguration
 import net.swiftzer.semver.SemVer
 import org.gradle.api.GradleException
 import org.jlleitschuh.gradle.ktlint.baseline.BaselineAdapter
@@ -18,7 +19,10 @@ internal fun selectInvocation(version: String): KtLintInvocationFactory {
     return when (semVer.major) {
         0 -> throw GradleException("ktlint $version is incompatible with ktlint-gradle. Please upgrade to 1+")
         1 -> KtLintInvocation100
-        else -> KtLintInvocation2
+        else ->  {
+            KotlinLoggingConfiguration.logStartupMessage = false
+            KtLintInvocation2
+        }
     }
 }
 
@@ -27,7 +31,10 @@ internal fun selectReportersLoaderAdapter(version: String): ReportersLoaderAdapt
     return when (semVer.major) {
         0 -> throw GradleException("ktlint $version is incompatible with ktlint-gradle. Please upgrade to 1+")
         1 -> ReportersProviderV2Loader()
-        else -> Ktlint2ReportersProviderV2Loader()
+        else -> {
+            KotlinLoggingConfiguration.logStartupMessage = false
+            Ktlint2ReportersProviderV2Loader()
+        }
     }
 }
 
@@ -36,6 +43,9 @@ internal fun selectBaselineAdapter(version: String): BaselineAdapter<*> {
     return when (semVer.major) {
         0 -> throw GradleException("ktlint $version is incompatible with ktlint-gradle. Please upgrade to 1+")
         1 -> Ktlint1BaselineAdapter()
-        else -> Ktlint2BaselineAdapter()
+        else -> {
+            KotlinLoggingConfiguration.logStartupMessage = false
+            Ktlint2BaselineAdapter()
+        }
     }
 }
