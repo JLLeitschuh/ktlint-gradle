@@ -54,9 +54,11 @@ dependencies {
     compileOnly("io.github.ktlint.core:ktlint-rule-engine:2.0.0")
     compileOnly("io.github.ktlint.core:ktlint-ruleset-standard:2.0.0")
     compileOnly("io.github.ktlint.core:ktlint-cli-reporter-baseline:2.0.0")
+    compileOnly("io.github.ktlint.core:ktlint-logger:2.0.0")
     compileOnly(libs.kotlin.gradle.plugin)
     compileOnly(libs.android.gradle.plugin)
     compileOnly(kotlin("stdlib-jdk8"))
+
     implementation(libs.semver)
     implementation(libs.jgit)
     implementation(libs.commons.io)

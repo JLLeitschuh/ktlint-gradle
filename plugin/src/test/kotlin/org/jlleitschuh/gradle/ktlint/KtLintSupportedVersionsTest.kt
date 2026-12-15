@@ -1,31 +1,54 @@
 package org.jlleitschuh.gradle.ktlint
 
+import io.github.wakingrufus.testkit.project.testProject
 import net.swiftzer.semver.SemVer
 import org.assertj.core.api.Assertions.assertThat
 import org.gradle.testkit.runner.TaskOutcome
 import org.gradle.util.GradleVersion
-import org.jlleitschuh.gradle.ktlint.testdsl.GradleArgumentsProvider
 import org.jlleitschuh.gradle.ktlint.testdsl.GradleTestVersions
 import org.jlleitschuh.gradle.ktlint.testdsl.SupportedKtlintVersionsProvider
-import org.jlleitschuh.gradle.ktlint.testdsl.TestVersions
 import org.jlleitschuh.gradle.ktlint.testdsl.build
 import org.jlleitschuh.gradle.ktlint.testdsl.buildAndFail
+import org.jlleitschuh.gradle.ktlint.testdsl.defaultProject
 import org.jlleitschuh.gradle.ktlint.testdsl.project
 import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.extension.ExtensionContext
+import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.ArgumentsSource
-import java.util.stream.Stream
-import kotlin.streams.asStream
+import java.io.File
 
 @GradleTestVersions
 class KtLintSupportedVersionsTest : AbstractPluginTest() {
+    @TempDir
+    lateinit var projectDir: File
 
-    @Test
-    fun `KtLint 2 checks scripts without the Java plugin`() {
-        project(GradleVersion.version(TestVersions.maxSupportedGradleVersion)) {
+    @ParameterizedTest
+    @ArgumentsSource(SupportedKtlintVersionsProvider::class)
+    fun `no extra logging output`(
+        gradleVersion: GradleVersion,
+        ktLintVersion: String
+    ) {
+        val runner = testProject(projectDir) {
+            defaultProject()
+            rootProject {
+                rawBuildScript("""ktlint.version = "$ktLintVersion"
+""")
+            }
+        }
+        val result = runner.run(listOf(CHECK_PARENT_TASK_NAME), withPluginClasspath = false) {
+            forwardOutput()
+            withGradleVersion(gradleVersion.version)
+        }
+        assertThat(result.output).doesNotContain("kotlin-logging: initializing...")
+    }
+
+    @ParameterizedTest
+    @ArgumentsSource(SupportedKtlintVersionsProvider::class)
+    fun `KtLint 2 checks scripts without the Java plugin`(
+        gradleVersion: GradleVersion,
+        ktLintVersion: String
+    ) {
+        project(gradleVersion) {
             //language=Groovy
             buildGradle.writeText(
                 """
@@ -38,7 +61,7 @@ class KtLintSupportedVersionsTest : AbstractPluginTest() {
                 |    mavenCentral()
                 |}
                 |
-                |ktlint.version = '2.0.0'
+                |ktlint.version = '$ktLintVersion'
                 |
                 """.trimMargin()
             )
