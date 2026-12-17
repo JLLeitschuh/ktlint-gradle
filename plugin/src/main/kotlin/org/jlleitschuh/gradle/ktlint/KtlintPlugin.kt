@@ -33,7 +33,7 @@ open class KtlintPlugin : Plugin<Project> {
         val ktlintConfiguration: Configuration = createKtlintConfiguration(target, extension)
         createKtlintRulesetConfiguration(target, ktlintConfiguration, extension)
         createKtLintReporterConfiguration(target, extension, ktlintConfiguration)
-        createKtLintBaselineReporterConfiguration(target, ktlintConfiguration)
+        createKtLintBaselineReporterConfiguration(target, ktlintConfiguration, extension)
         LoadReportersTask.register(target)
         target.plugins.withId("kotlin") { applyKtLint(target) }
         target.plugins.withId("org.jetbrains.kotlin.js") { applyKtLint(target) }

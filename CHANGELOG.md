@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Add `ktlint.enforceSupportedKotlinVersion` and `KtlintExtension.getSupportedKotlinVersion()` to guard against
+  project-wide Kotlin version constraints (e.g. Spring Boot's dependency management BOM) breaking KtLint with
+  `Extensions storage is not registered` [ktlint/ktlint#3403](https://github.com/ktlint/ktlint/issues/3403)
+
 ## [15.0.1] - 2026-12-10
 
 - Fix Guava variant selection when running ktlint in projects without the Java plugin. [#1155](https://github.com/JLLeitschuh/ktlint-gradle/pull/1155)
