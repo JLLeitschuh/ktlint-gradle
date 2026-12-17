@@ -89,7 +89,7 @@ class SupportedKtlintVersionsProvider : GradleArgumentsProvider() {
         else -> listOf(
             "1.0.1", // lowest
             "1.8.0", // default
-            "2.0.0-ALPHA-5" // highest
+            "2.0.0" // highest
         )
     }
 

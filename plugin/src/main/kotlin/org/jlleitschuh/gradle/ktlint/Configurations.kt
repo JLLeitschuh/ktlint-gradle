@@ -4,6 +4,7 @@ import net.swiftzer.semver.SemVer
 import org.gradle.api.NamedDomainObjectProvider
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
+import org.gradle.api.attributes.java.TargetJvmEnvironment
 import org.gradle.api.plugins.jvm.internal.JvmPluginServices
 import org.gradle.api.provider.Provider
 import org.gradle.internal.extensions.core.serviceOf
@@ -52,14 +53,22 @@ internal fun determineKtlintGav(ktlintVersion: SemVer): String {
     return "${determineKtlintGroup(ktlintVersion)}:${determineKtlintArtifact(ktlintVersion)}:$ktlintVersion"
 }
 
+private fun Configuration.configureKtlintRuntime(target: Project) {
+    target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(this)
+    attributes.attribute(
+        TargetJvmEnvironment.TARGET_JVM_ENVIRONMENT_ATTRIBUTE,
+        target.objects.named(TargetJvmEnvironment::class.java, TargetJvmEnvironment.STANDARD_JVM)
+    )
+}
+
 internal fun createKtlintConfiguration(target: Project, extension: KtlintExtension): Configuration =
     target.configurations.create(KTLINT_CONFIGURATION_NAME) { c ->
         c.description = KTLINT_CONFIGURATION_DESCRIPTION
 
         c.isCanBeResolved = true
         c.isCanBeConsumed = false
+        c.configureKtlintRuntime(target)
         c.applySupportedKotlinVersionOverride(extension)
-        target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
 
         c.dependencies.addAllLater(
             extension.version.map {
@@ -80,8 +89,8 @@ internal fun createKtlintRulesetConfiguration(
 
     c.isCanBeResolved = true
     c.isCanBeConsumed = false
+    c.configureKtlintRuntime(target)
     c.applySupportedKotlinVersionOverride(extension)
-    target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
     c.shouldResolveConsistentlyWith(ktLintConfiguration)
     c.dependencies.addLater(
         extension.version.map {
@@ -125,8 +134,8 @@ internal fun createKtLintReporterConfiguration(
 
         c.isCanBeResolved = true
         c.isCanBeConsumed = false
+        c.configureKtlintRuntime(target)
         c.applySupportedKotlinVersionOverride(extension)
-        target.serviceOf<JvmPluginServices>().configureAsRuntimeElements(c)
         c.shouldResolveConsistentlyWith(ktLintConfiguration)
 
         val ktlintVersionProvider = extension.version.map { SemVer.parse(it) }

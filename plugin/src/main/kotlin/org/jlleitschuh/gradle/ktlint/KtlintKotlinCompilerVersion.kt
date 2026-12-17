@@ -11,7 +11,8 @@ internal val KTLINT_KOTLIN_COMPILER_VERSIONS: Map<String, String> = mapOf(
     "1.6.0" to "2.1.21",
     "1.7.1" to "2.2.0",
     "1.8.0" to "2.2.21",
-    "2.0.0-ALPHA-5" to "2.5.0-RC"
+    "2.0.0-ALPHA-5" to "2.5.0-RC",
+    "2.0.0" to "2.5.0"
 )
 
 /**

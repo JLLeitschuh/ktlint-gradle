@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Add `ktlint.enforceSupportedKotlinVersion` and `KtlintExtension.getSupportedKotlinVersion()` to guard against
+  project-wide Kotlin version constraints (e.g. Spring Boot's dependency management BOM) breaking KtLint with
+  `Extensions storage is not registered` [ktlint/ktlint#3403](https://github.com/ktlint/ktlint/issues/3403)
+
+## [15.0.1] - 2026-12-10
+
+- Fix Guava variant selection when running ktlint in projects without the Java plugin. [#1155](https://github.com/JLLeitschuh/ktlint-gradle/pull/1155)
+
+## [15.0.0] - 2026-12-07
+
 - Kotlin 2.4.0 support [#1059](https://github.com/JLLeitschuh/ktlint-gradle/pull/1059) (No changes needed, just updated tests)
 - Clean up workaround for Gradle 6 [#1068](https://github.com/JLLeitschuh/ktlint-gradle/pull/1068)
 - update final release version of kotlin 2.4.0 in this project [#1119](https://github.com/JLLeitschuh/ktlint-gradle/pull/1119)
@@ -21,9 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - remove Gradle kotlin-dsl usage, per Gradle recommended practices for binary plugins [#1135](https://github.com/JLLeitschuh/ktlint-gradle/pull/1135)
 - Ktlint 2.x support: Remove Gradle kotlin-dsl usage, per Gradle recommended practices. Plugin now requires kotlin 1.9.25+ and Gradle 8.5+ [#1114](https://github.com/JLLeitschuh/ktlint-gradle/pull/1114)
 - Plugin now requires gradle daemon java version 17+
-- Add `ktlint.enforceSupportedKotlinVersion` and `KtlintExtension.getSupportedKotlinVersion()` to guard against
-  project-wide Kotlin version constraints (e.g. Spring Boot's dependency management BOM) breaking KtLint with
-  `Extensions storage is not registered` [ktlint/ktlint#3403](https://github.com/ktlint/ktlint/issues/3403)
+- target final release of ktlint 2.0.0 in Ktlint 2.x support [#1154](https://github.com/JLLeitschuh/ktlint-gradle/pull/1154)
 
 ## [14.2.0] - 2026-03-12
 
@@ -815,7 +823,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Renamed task with name `ktlint` to `ktlintCheck` (#3)
 - Renamed tasks with names `ktlint[source set name]` to `ktlint[source set name]Check` (#3)
 
-[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.2.0...HEAD
+[unreleased]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.1...HEAD
+[15.0.1]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v15.0.0...v15.0.1
+[15.0.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.2.0...v15.0.0
 [14.2.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.1.0...v14.2.0
 [14.1.0]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.0.1...v14.1.0
 [14.0.1]: https://github.com/JLLeitschuh/ktlint-gradle/compare/v14.0.0...v14.0.1
