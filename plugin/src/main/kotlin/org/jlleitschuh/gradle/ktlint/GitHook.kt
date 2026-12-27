@@ -82,10 +82,10 @@ internal fun generateGitHook(
     echo "Running ktlint over these files:"
     echo "${'$'}CHANGED_FILES"
 
-    diff=.git/unstaged-ktlint-git-hook.diff
-    git diff --binary --color=never > ${'$'}diff
-    if [ -s ${'$'}diff ]; then
-      git apply -R ${'$'}diff
+    diff="${'$'}(git rev-parse --git-dir)/unstaged-ktlint-git-hook.diff"
+    git diff --binary --color=never > "${'$'}diff"
+    if [ -s "${'$'}diff" ]; then
+      git apply -R "${'$'}diff"
     fi
 
     ${generateGradleCommand(taskName, gradleRootDirPrefix)}
@@ -94,10 +94,10 @@ internal fun generateGitHook(
     echo "Completed ktlint run."
     ${postCheck(shouldUpdateCommit)}
 
-    if [ -s ${'$'}diff ]; then
-      git apply --ignore-whitespace ${'$'}diff
+    if [ -s "${'$'}diff" ]; then
+      git apply --ignore-whitespace "${'$'}diff"
     fi
-    rm ${'$'}diff
+    rm "${'$'}diff"
     unset diff
 
     echo "Completed ktlint hook."
